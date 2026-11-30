@@ -1,0 +1,27 @@
+{
+  "training_sources": {
+    "train.jsonl": "562d6d54cbfac83829cf528a3b8ca5f101994c9fe5b1a502519beba328900f65",
+    "train_memory.jsonl": "25dced1001defe1d96b87e67eb007a106a3b96ac57d0bd76988a0ee63ee563d2",
+    "manifest.json": "bf7a517249ebe31b9cad8cbf5d6598fde98316d89f9aa1172cae3ad83289a6bc",
+    "repair_hints.json": "cedf7056f9248bc6296ee80bc03e2a7744c119111f640d8596ea195c5d1e6b03"
+  },
+  "train_tasks": 480,
+  "training_scope": "The two fit scripts use TRAIN questions, schemas, original drafts, cached public hints and TRAIN gold SQL. Schema-grouped five-fold out-of-fold records are included. Validation selects controller weights; test labels are not model-training inputs.",
+  "assets": {
+    "clause_model.json": {
+      "method": "22 binary clause classifiers; regularized logistic regression; 250 Adam-style steps; feature frequency >=3",
+      "sha256": "23694109f273c03179c0ed425966fd2ef4967bc73d8b6be700f7940c53bb7d88"
+    },
+    "table_model.json": {
+      "method": "55 depth-3 boosted logistic trees predicting relation inclusion; schema-grouped five-fold diagnostics",
+      "sha256": "cf179d95245e0b385208baae3f26623bf6ef98ecbc01ae4584f10e354dce695f"
+    }
+  },
+  "oof_description": "Five folds grouped by database schema using sha256(db_id) modulo 5; supplied records are original retained outputs.",
+  "source_modules": {
+    "clause_prior.py": "4481857be3dd60bc827ee62aa208ac74a4c2553b1da6d7aced2663ef97e69c0a",
+    "table_selection.py": "caa80eda98e6311739fcac19b3c7d26f40639041e63c336b4f65075ec75a94a3",
+    "synthesis.py": "db9718a61cc90a4ee002357542841d8005bb10cbf1f39083030538c3d2b4baa3",
+    "mutations.py": "af1fd449e8beb38936c3f02739097fdcebcd395f25bc28527e0c43132a5693f4"
+  }
+}

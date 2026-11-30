@@ -1,0 +1,17 @@
+{
+  "run1/epoch-1": {
+    "bytes": 40422168,
+    "sha256": "89f5660a09a939581204de4327d1352ffb18923bac680d0eb9462242bff349d7",
+    "weights_included_here": false
+  },
+  "run1/epoch-2": {
+    "bytes": 40422168,
+    "sha256": "49fed40f6302351e0a6d2740886d7651e5b0593a6053ed880b2781cc1ce56925",
+    "weights_included_here": false
+  },
+  "run2/epoch-1": {
+    "bytes": 40422168,
+    "sha256": "f9508da37df0e82245f138e1a8b390e1e7e561cfe56c67c53ab830f30dd28f58",
+    "weights_included_here": false
+  }
+}

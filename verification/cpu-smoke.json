@@ -1,0 +1,27 @@
+{
+  "scope": "Exported CPU inference only; four validation tasks (first two, longest recorded input, one with most calls). Not a full-test RAM measurement.",
+  "split": "validation",
+  "n": 4,
+  "ids": [
+    "validation-3c4d5ecbd3a4ffc8",
+    "validation-a402046f584d4813",
+    "validation-536cac19f45fc4fc",
+    "validation-6ff42b00b3afd128"
+  ],
+  "device": "cpu",
+  "dtype": "float32",
+  "torch_threads": 4,
+  "prediction_workers": 1,
+  "wall_seconds": 27.81736010000168,
+  "process_cpu_seconds": 75.15625,
+  "peak_process_rss_bytes": 5096775680,
+  "memory_metric": "Windows OS process PeakWorkingSetSize (single process, includes Python runtime and native libraries)",
+  "calls": 7,
+  "call_purposes": {
+    "repair": 4,
+    "choice": 3
+  },
+  "all_adapter_hashes_match": true,
+  "matching_final_predictions": 4,
+  "matching_full_traces": 4
+}

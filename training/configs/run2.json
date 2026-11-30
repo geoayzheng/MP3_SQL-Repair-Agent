@@ -1,0 +1,20 @@
+{
+  "stage": "run2",
+  "historical_epochs": 2,
+  "epochs_needed_for_selected_checkpoint": 1,
+  "resume": "run1/epoch-2",
+  "batch": 2,
+  "gradient_accumulation": 8,
+  "learning_rate": 0.0001,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "seed": 31,
+  "base_rows": 480,
+  "augmentation_rows": 240,
+  "augmentation_sampling_seed": 31,
+  "choice_rows": 240,
+  "choice_sampling_seed": 41,
+  "selected_checkpoint": "run2/epoch-1",
+  "historical_command_source": "已核对当时成功退出的完整启动命令；恢复路径和两个采样上限均已确认。"
+}

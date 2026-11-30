@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "observed_at_packaging": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.53.2",
+    "peft": "0.17.1",
+    "numpy": "2.5.5",
+    "tokenizers": "0.21.4",
+    "safetensors": "0.8.0",
+    "accelerate": "1.10.1",
+    "huggingface-hub": "0.36.2",
+    "sqlglot": "27.29.0"
+  },
+  "historical_evidence": "Checkpoint model cards identify PEFT 0.17.1. Complete historical pip freeze was not retained; the versions above describe the unchanged local training environment observed during packaging.",
+  "cuda_training_required_by_original_script": true
+}

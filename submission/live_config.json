@@ -1,0 +1,24 @@
+{
+  "generators": [
+    "synthesis",
+    "semantic_repairs",
+    "schema_repairs",
+    "alignment",
+    "relational",
+    "grounding",
+    "multiplicity"
+  ],
+  "alignment": true,
+  "feedback": true,
+  "ground": true,
+  "multiplicity_weight": 1,
+  "equiv": true,
+  "schema_first": true,
+  "clause_weight": 1.0,
+  "observed_weight": 0,
+  "table_weight": 0.55,
+  "table_plans": false,
+  "live_choice": true,
+  "choice_consistency": true,
+  "live_bonus": 4.0
+}

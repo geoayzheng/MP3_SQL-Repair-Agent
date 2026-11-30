@@ -1,0 +1,45 @@
+{
+  "source_split": "train",
+  "source_task_count": 480,
+  "records": 719,
+  "source_tasks_with_augmentation": 406,
+  "seed": 31,
+  "max_per_task": 2,
+  "candidate_cap": 6,
+  "workers": 4,
+  "mutation_counts": {
+    "join_missing": 138,
+    "filter_missing": 175,
+    "join_condition": 141,
+    "distinct_missing": 20,
+    "predicate_operator": 109,
+    "boolean_connector": 23,
+    "distinct_extra": 243,
+    "group_missing": 91,
+    "sort_direction": 92,
+    "aggregate_function": 60,
+    "projection_missing": 141,
+    "projection_order": 116,
+    "having_missing": 28,
+    "limit_missing": 52,
+    "count_distinct_missing": 3
+  },
+  "executable_mismatch": 578,
+  "execution_error": 141,
+  "rejections": {
+    "error_cap": 113,
+    "public_equivalent": 243
+  },
+  "actual_tool_calls_in_generation": 1794,
+  "sources": {
+    "mp3_sql\\data\\train.jsonl": "562d6d54cbfac83829cf528a3b8ca5f101994c9fe5b1a502519beba328900f65",
+    "mp3_sql\\data\\train_memory.jsonl": "25dced1001defe1d96b87e67eb007a106a3b96ac57d0bd76988a0ee63ee563d2",
+    "submission\\repair_prompt.py": "8d836108050603eeb47ad84d34742628e4eddef7513814e76b8db28ab6059fa4",
+    "experiments\\augment_adapter.py": "dc22a7ffecfad0c54c5718681bc1d4464648f0596c49d4193719ef51b0e97eb5"
+  },
+  "method": "Deterministic compound corruption of TRAIN gold; real official check/schema actions on explicitly synthetic TRAIN cases; retain public mismatches only; at most one execution-error case per source task.",
+  "validation_test_access": "None. load_bank is hard-coded to train; no evaluation reference bundles or database files are opened by this script.",
+  "external_model_generation": false,
+  "generation_seconds": 17.992404600000555,
+  "output_sha256": "ce868a999e255efea7d569ec1010d4f307882b971d6619c98a46f7281598eb33"
+}

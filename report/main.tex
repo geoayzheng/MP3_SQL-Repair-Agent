@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\setlength{\emergencystretch}{2em}
+\title{Choosing a SQL Repair After It Passes the Example\\[3pt]
+\large DASE7506 Advanced Machine Learning Methods, Mini-project 3}
+\author{Zheng Qiaoyi \quad 3036801242\\[-1pt]
+\small Robotics and Intelligent Systems, DASE}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A query can return the right rows on one database for the wrong reason. I built a SQL repair agent that checks its draft, uses execution feedback to construct alternatives, and consults a small local language model when the alternatives disagree. On the public course benchmark the submitted queries passed all three grading instances for 107 of 120 validation tasks (89.17\%) and 203 of 240 test tasks (84.58\%). Of the 37 test failures, 25 passed the first grading instance. This gap makes the choice between two apparently successful queries an important part of the task.
+\end{abstract}
+
+\section{How the agent makes a repair}
+Each task supplies a question, a faulty SQLite query and an example result. The tool budget is eight calls plus a free final submission. The benchmark contains 480 training, 120 validation and 240 test tasks, with disjoint database schemas across splits. A task earns one point only if its final query produces the expected result on each of three instances. The official scorer also replays the recorded tool calls.
+
+\paragraph{Start with an observable error.}
+The agent first sends the original draft, verbatim, to the public \texttt{check} tool. It requests the shared \texttt{repair\_hint} candidates and retrieves the schema. A missing column can then be resolved against real table names. A query that runs and returns the wrong rows calls for a different repair, such as changing a join key or moving a predicate. The hint cache is supplied by the course. A fresh agent handles each task and keeps its checked queries, outcomes and ranking cache within that task. The submitted configuration does not call the training-example retrieval tool.
+
+\paragraph{Spend the remaining checks.}
+The controller proposes edits to projected columns, joins, filters, grouping and duplicate handling. It deduplicates candidate plans and scores them using the question, requested column order, schema relationships and training-fitted table and clause models. The latter enter the ranking with weights 0.55 and 1.0, respectively. Earlier execution results influence which edit receives the next check. When stronger candidates are exhausted and at least two calls remain, the controller can issue a read-only probe to inspect a relevant value. If every checked query misses the example, the fallback prefers an executable candidate, with the original draft as a last resort.
+
+\paragraph{Compare queries that already pass.}
+The local model receives the schema, foreign keys, question, expected columns and up to two example rows. It sees up to five distinct hints and drafts annotated with their available feedback. The live agent can generate a fresh query and spend a check on it. When two distinct queries pass and their controller scores are sufficiently close, the model compares their normalized SQL. The controller's preferred query is shown first. To replace it, the model must prefer the alternative in both presentation orders. Swapping the labels tests whether a choice survives a change in position. It still cannot establish that either query captures the question's meaning.
+
+\paragraph{One repair in seven calls.}
+A validation question asks which headquarters have at least two companies. The draft counts employment rows per company. It ran successfully and returned no matching rows. Two further checks still grouped by company ID. A candidate that grouped the company table by headquarters and used \texttt{HAVING COUNT(*) >= 2} matched the example. A subsequent candidate failed its check, so the agent retained the earlier query. It passed all three grading instances (\path{validation-3c4d5ecbd3a4ffc8}). This trace shows why the controller keeps earlier successful queries even after it proposes another edit.
+
+\section{Training and data provenance}
+The base is \path{Qwen/Qwen3-0.6B}, revision
+\path{c1899de289a04d12100db370d81485cdf75e47ca}.
+It contributes 596,049,920 parameters. Rank-16 LoRA adds 10,092,544 trainable parameters, bringing the unmerged inference total to 606,142,464. Training updates the A and B matrices on the attention and MLP projections, with scale parameter 32 and dropout 0.05. The base weights and tokenizer remain frozen.
+
+The first stage used 480 training repairs with batch size 2, six gradient accumulation steps and a learning rate of \(2\times10^{-4}\). The selected checkpoint for stage two was epoch 2. Stage two resumed the adapter with a fresh AdamW optimizer, eight accumulation steps and a learning rate of \(10^{-4}\). Its 960 examples comprised the 480 base repairs, 240 additional SQL corruptions and 240 A/B comparisons. The selected final adapter came from its first epoch.
+
+Both derived sets came from course training tasks. The corruption pipeline perturbed the syntax tree of a training reference query and retained examples that failed a public execution check. For preference training, both candidates had to pass a public training example and exactly one had to pass all three training instances. These cases teach a distinction the public example alone cannot resolve. The available pools held 719 corruptions and 584 comparisons. The table predictor (55 depth-three boosted trees) and clause predictors (22 binary targets) were also fitted on training data. The provenance record reports zero validation or test training examples. Spider-derived material and course modifications are attributed in \path{NOTICE}.
+
+\section{Results and controlled comparisons}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Split & All three correct & Accuracy & Mean tool calls & Model calls\\
+\midrule
+Validation & 107/120 & 89.17\% & 5.40 & 193\\
+Test       & 203/240 & 84.58\% & 5.29 & 402\\
+\bottomrule
+\end{tabular}
+\caption{Frozen predictions scored with the course evaluator. A model call is a local generation. Tool calls count charged actions in the course environment.}
+\end{table}
+The test run made 237 SQL generations and 165 A/B judgments. Across the 402 calls, the log records 137,055 input tokens and 6,581 generated tokens. The maximum for any one task was three generations and eight charged tool calls. The longest completion contained 134 new tokens. The archived scoring replay agreed with the original pass/fail outcome for every validation and test task.
+
+\subsection{Does the second A/B judgment earn its cost?}
+I compared three terminal selection rules on the same 120 validation traces. All earlier tool calls, proposed queries, execution results and recorded repair generations were held fixed. The first ablation removes the final A/B decision and submits the controller's preferred query. The second retains the first A/B response and removes only the check with candidate order reversed. Table~\ref{tab:choice} gives the paired outcomes.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Terminal selection rule & Correct / 120 & Accuracy & A/B calls used\\
+\midrule
+Controller preference only & 105 & 87.50\% & 0\\
+First A/B response only    & 106 & 88.33\% & 53\\
+A/B with order reversal    & 107 & 89.17\% & 77\\
+\bottomrule
+\end{tabular}
+\caption{Validation decision-stage ablations. Calls count the recorded A/B responses required by each rule. SQL generation and the candidate search were fixed.}
+\label{tab:choice}
+\end{table}
+
+The full rule overrode the controller on 13 questions. Three changed from incorrect to correct and one from correct to incorrect. The first comparison favored the alternative on 24 questions; exchanging the order confirmed 13 and rejected 11. Of those 11 differences, the extra judgment recovered one correct answer and lost none. The gain from the second pass was therefore one validation task for 24 additional short comparisons.
+
+To compute these scores, I used the recorded choice prompts in \path{outputs/validation-completions.jsonl} and matched their normalized candidate text to the original SQL strings that passed a check in \path{outputs/validation.json}. For changed decisions, the original SQL was executed on each of the three hash-checked validation instances with the official executor and result-fingerprint function. When multiple original strings matched a displayed candidate, their pass/fail decisions agreed. For unchanged decisions I reused the archived per-task scores. These comparisons isolate the last decision given the observed candidates; they do not estimate the effect of retraining the adapter or changing the search.
+
+\section{What the failures reveal}
+Two validation cases illustrate why running the query on different rows matters.
+
+\paragraph{A sortable key can hide a missing join.}
+Task \path{validation-3d91e3eb70e7a1ee} asks for suppliers' names and phone numbers in alphabetical order of their addresses. The submitted query orders by \texttt{Supplier\_Addresses.address\_id}. An identifier supplies an ordering, but the question asks for the ordering of the address text. The query passed the first and third instances and failed the second. One successful ordering therefore gave the controller little evidence about which column was used.
+
+\paragraph{A grouping clause can hide a missing condition.}
+Task \path{validation-a75b7764fcacce68} asks how many students are older than average for each gender. The submitted query grouped all students by sex and counted each group. It never compared age with an average and failed every instance. The query preserved the shape of a plausible answer, including a count for each group, while dropping the condition that defines whom to count.
+
+Across the 240 test tasks, 228 final queries passed the first grading instance. Only 203 passed all three. Thus 25 of the 37 failures would have been counted as successes under first-instance-only scoring. This describes sensitivity to the database contents on this released benchmark. The predictions alone cannot establish the cause of all 25 discrepancies.
+
+\section{Execution cost and safeguards}
+The frozen test prediction recorded 1,590.21 seconds of wall time, followed by 31.55 seconds for scoring. Validation took 1,108.66 and 10.86 seconds, respectively. The reproduction launcher uses one prediction worker, CPU float32, four PyTorch threads and four scoring workers. A separate four-task validation smoke run measured 75.16 process CPU seconds over 27.82 seconds of wall time. Its peak process working set on Windows was 4.75~GiB, and its four final queries and tool traces matched the archive. Full-test peak memory and process CPU time were not recorded. The smoke measurement covers only those four tasks.
+
+Question text, SQL hints, schema strings and database rows can all carry apparent instructions. The generation prompt identifies these fields as data. Python retains control over tool choice, validates generated repairs as parseable SQLite query expressions, checks their length and sends them through the official read-only interface. The choice parser accepts only A or B after normalization and keeps the default on an unusable response. The model loads local safetensors with \texttt{trust\_remote\_code=False}; grading requires no network calls. These controls limit which actions a malicious string can trigger. A string can still bias the model toward a valid but semantically wrong query.
+
+\section{Reproduction}
+Use Python 3.11 or 3.12. From the source export, set \texttt{COURSE} to the extracted official package, \texttt{BASE} to the local snapshot at the revision above and \texttt{ADAPTER} to the directory containing the submitted \path{adapter_config.json} and \path{adapter_model.safetensors}. Use a new or empty output directory outside the course and source packages. With the declared assets available locally, the following shell commands run the frozen test configuration:
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python reproduce.py --official-root "$COURSE" --split test \
+  --base "$BASE" --adapter "$ADAPTER" --output-dir ../mp3-test
+\end{verbatim}
+To score the archived predictions separately, use the following command in an environment with \texttt{sqlglot==27.29.0}:
+\begin{verbatim}
+python reproduce.py --official-root "$COURSE" --split test \
+  --score-only --output-dir ../mp3-score-replay
+\end{verbatim}
+Use \texttt{--split validation} and a different output directory for validation. The launcher checks the submitted code and official runtime hashes and, for a full run, verifies the base and adapter assets. Prediction and score files are in \path{outputs/}; per-split replay summaries and the four-task resource record are in \path{verification/}. The training recipe and checkpoint provenance are in \path{training/README.md} and \path{training/records/}.
+
+\paragraph{External assistance.}
+I wrote the submitted implementation with code-related and experimental assistance from OpenAI Codex. Codex drafted this report using the submitted source, training records and saved evaluation outputs. During benchmark inference the agent used the locally loaded Qwen adapter described above.
+
+\end{document}

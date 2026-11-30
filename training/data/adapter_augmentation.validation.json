@@ -1,0 +1,7 @@
+{
+  "records_validated": 719,
+  "distinct_source_tasks": 406,
+  "representative_mutation_families_replayed": 15,
+  "smoke_determinism": "exact match",
+  "output_bytes": 3362394
+}

@@ -1,0 +1,13 @@
+{
+  "split": "validation",
+  "score_only": true,
+  "n": 120,
+  "correct": 107,
+  "accuracy": 89.16666666666667,
+  "original_correct": 107,
+  "same_per_question": true,
+  "predictions_sha256": "eedef6640f7726110286683b3ff746409363d8832887e14c8db2a5d162f5ac9c",
+  "original_predictions_sha256": "eedef6640f7726110286683b3ff746409363d8832887e14c8db2a5d162f5ac9c",
+  "score_sha256": "919f72f5dff7b36b3743271438e20ce3457a8970a6b11b0a60ec21c4e4cf0d27",
+  "original_score_sha256": "19482c1dc4c5533d300cfb96c1a15cd1d611339e6da526b9b04c2f0657910af5"
+}

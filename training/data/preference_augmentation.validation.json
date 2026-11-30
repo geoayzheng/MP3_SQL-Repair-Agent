@@ -1,0 +1,14 @@
+{
+  "records": 584,
+  "pairs": 292,
+  "tasks": 157,
+  "target_counts": {
+    "B": 292,
+    "A": 292
+  },
+  "deterministic_rebuild": "exact match",
+  "normalization_idempotence": "all candidates passed",
+  "source_label_audit": "all candidates matched stored source lines",
+  "new_database_reads": false,
+  "output_bytes": 1697762
+}

@@ -1,0 +1,47 @@
+{
+  "official": {
+    "predict.py": "e7bab36c142b78c7f45c951367df2ae64e9e6b44344e0f6444987fa096e667b5",
+    "score.py": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
+    "common.py": "069a0ef3345ff3ef98af5773cd6b1e8ee20434b3832d157bf174107d794b4b7c",
+    "environment.py": "ede4a3042c254ba005676d9f7686f2d8f8cc0569cea156ebdd7ab661f97010ee",
+    "sqlite_tool.py": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471"
+  },
+  "base": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+  },
+  "adapter": {
+    "adapter_config.json": "706d9f4ab1e786f4aa0ea1460c75d601bc24a71dd241e67de7e7a98d56746fe8",
+    "adapter_model.safetensors": "f9508da37df0e82245f138e1a8b390e1e7e561cfe56c67c53ab830f30dd28f58"
+  },
+  "submission": {
+    "alignment.py": "6e758b41c5e2dd7900a9203fc4f54f8f3481da20355b12d8fa4e6b09f8d1763b",
+    "choice_prompt.py": "434c4e34da3a4bf35440d5101e09d5126071eaca492aa486757aecf943e6498c",
+    "clause_model.json": "23694109f273c03179c0ed425966fd2ef4967bc73d8b6be700f7940c53bb7d88",
+    "clause_prior.py": "4481857be3dd60bc827ee62aa208ac74a4c2553b1da6d7aced2663ef97e69c0a",
+    "controller.py": "897711eec4d582bb81f646fcc3bdc48887166b344a6912864af1458df24295ce",
+    "equivalence.py": "db89df8dd30cde94e1b71f0ff84264156ceeb23a8f248ca9125962ac80d9e404",
+    "feedback.py": "c00a519352fea5638c8f54ead37559da12516594ef575f38b16fb4e6c6769ae3",
+    "grounding.py": "f6e4fce566303494b6d0019d95e9b9f3740d92c645a69afb3b1804bec62df22d",
+    "late_live.py": "aec72e357be855b78af8b29d09e31493a3e6bf74a73e3abd1115d5caf037712a",
+    "live_agent.py": "ed937e7487c11a49634cee2cac62b5bcc2f5b0bb187c8f8f0f858c1a94e29711",
+    "live_config.json": "50ad550c3975db4c5a6918743e4d2adeacf47717ea55f38acb6c918e68bb3e4e",
+    "multiplicity.py": "c7ea29eb227651bbb63626c2ddce9d37ce60ec7ad10279259a7442f29fc83742",
+    "mutations.py": "af1fd449e8beb38936c3f02739097fdcebcd395f25bc28527e0c43132a5693f4",
+    "ranking.py": "49a4664e9b61f812dae2d3a2fc2e42148cccaf3377a2a16299e37c2869bdd336",
+    "relational.py": "1a84bc1fb5dfd1f70a41691a0ebd26e697faa6476e0aef425a3ea0bf5485f78b",
+    "repair_prompt.py": "8d836108050603eeb47ad84d34742628e4eddef7513814e76b8db28ab6059fa4",
+    "schema_repairs.py": "95fbe93a2043d3e92bdde0259e5fe3ff0c88ccc01eb1b249ad408dc4275e64a9",
+    "semantic_repairs.py": "3d4e7219d58259a4d24ebd589cfc9c1812cf1daa0550fafd0ce833cd6cda017b",
+    "submission.py": "fc8b4030d42116edba7590c1509af57623915d314c8566e24c7989a1ca5dc9c8",
+    "synthesis.py": "db9718a61cc90a4ee002357542841d8005bb10cbf1f39083030538c3d2b4baa3",
+    "table_model.json": "cf179d95245e0b385208baae3f26623bf6ef98ecbc01ae4584f10e354dce695f",
+    "table_plans.py": "d7b1f470598d7169a260f25230b1c27c492e32d630c0cb8d0872877adb71f395",
+    "table_selection.py": "caa80eda98e6311739fcac19b3c7d26f40639041e63c336b4f65075ec75a94a3"
+  }
+}

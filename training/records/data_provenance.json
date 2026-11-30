@@ -1,0 +1,27 @@
+{
+  "original_dataset_included": false,
+  "base_chat_copies_included": false,
+  "train_labels_file_included": false,
+  "base_samples": "Rebuilt from the original 480 TRAIN tasks and recipe indices through official Episode/Tools.",
+  "derived_corpora": {
+    "adapter_augmentation.jsonl": {
+      "records": 719,
+      "source_tasks": 406,
+      "sha256": "ce868a999e255efea7d569ec1010d4f307882b971d6619c98a46f7281598eb33"
+    },
+    "preference_augmentation.jsonl": {
+      "records": 584,
+      "source_tasks": 157,
+      "sha256": "89ddfa0307610f1bea1d902dda6a18c4a0450f6d596997e9f0b520f74d3cdd6b"
+    }
+  },
+  "preference_labels": "Both candidates passed a public TRAIN check; winner passed all three official TRAIN instances, loser did not. The exact retained derived A/B corpus is included, so original train_labels is unnecessary for fitting.",
+  "augmentation": "Compound AST corruption of TRAIN gold SQL; genuine public-tool checks retained mismatches only. No external model generated the augmentation.",
+  "validation_or_test_training_samples": 0,
+  "historical_reconstruction_limits": [
+    "Original batch-by-batch stdout and an original frozen fit_adapter.py revision were not retained as workspace files; original per-epoch JSON records are copied unchanged.",
+    "The retained fit_adapter.py snapshot contains later optional flags. The portable entry keeps the actual training math, seeds, batching and selected-stage options, while adapting only paths and reconstructing base prompts.",
+    "Regenerating the old proposal-label collection from later evolved candidate modules is not claimed byte-identical. Training instead uses the exact supplied derived corpus hashes recorded in run2.",
+    "CUDA/backend floating-point nondeterminism can prevent bit-identical adapter weights despite the same seeds and examples."
+  ]
+}

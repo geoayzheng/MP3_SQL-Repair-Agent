@@ -1,0 +1,40 @@
+{
+  "model_repository": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "adapter_parameters": 10092544,
+  "adapter_tensor_count": 392,
+  "adapter_sha256": "f9508da37df0e82245f138e1a8b390e1e7e561cfe56c67c53ab830f30dd28f58",
+  "adapter_zip_sha256": "02dbffecbec038977d4fc88bdad354aafa5470c85a83a4943b7b5b32e7932bfe",
+  "splits": {
+    "test": {
+      "n": 240,
+      "correct": 203,
+      "three_cases_per_task": true,
+      "accuracy_percent": 84.58333333333333,
+      "prediction_seconds": 1590.2071934000014,
+      "scoring_seconds": 31.550701399999525,
+      "mean_tool_calls": 5.2875,
+      "max_tool_calls": 8,
+      "model_completions": 402,
+      "max_completions_per_task": 3,
+      "max_tokens_per_completion": 134,
+      "predictions_sha256": "0ce98513c40a07177b73bf11b8f6e90fb858c07eaf2eaaaee95a5020fcdc303a",
+      "score_sha256": "fc5928d1ba285e412b3556b88d5295d66084e9d6166dd88cfe67242e14552193"
+    },
+    "validation": {
+      "n": 120,
+      "correct": 107,
+      "three_cases_per_task": true,
+      "accuracy_percent": 89.16666666666667,
+      "prediction_seconds": 1108.6623292000004,
+      "scoring_seconds": 10.857497300001342,
+      "mean_tool_calls": 5.4,
+      "max_tool_calls": 8,
+      "model_completions": 193,
+      "max_completions_per_task": 3,
+      "max_tokens_per_completion": 112,
+      "predictions_sha256": "eedef6640f7726110286683b3ff746409363d8832887e14c8db2a5d162f5ac9c",
+      "score_sha256": "19482c1dc4c5533d300cfb96c1a15cd1d611339e6da526b9b04c2f0657910af5"
+    }
+  }
+}

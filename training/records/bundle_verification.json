@@ -1,0 +1,15 @@
+{
+  "original_base_prompts_reconstructed_and_hash_matched": 480,
+  "augmentation_records": 719,
+  "choice_records": 584,
+  "selected_run1_pairs": 480,
+  "selected_run2_pairs": 960,
+  "validation_or_test_training_records": 0,
+  "optimizer_steps_executed": 0,
+  "model_weights_loaded": false,
+  "verified_public_base_files": true,
+  "tokenizer_only_loaded": true,
+  "retained_after_original_token_limits": 960,
+  "max_total_tokens": 1115,
+  "max_target_tokens": 110
+}

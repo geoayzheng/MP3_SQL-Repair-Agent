@@ -1,0 +1,35 @@
+{
+  "source_split": "train",
+  "input_label_rows": 5179,
+  "tasks_with_both_public_pass_correctness_classes": 161,
+  "records": 584,
+  "pairs": 292,
+  "selected_tasks": 157,
+  "target_counts": {
+    "B": 292,
+    "A": 292
+  },
+  "max_pairs_per_task": 2,
+  "seed": 97,
+  "min_similarity": 0.35,
+  "max_length_ratio": 2.25,
+  "rejections": {
+    "not_public_pass": 2559,
+    "duplicate_candidate": 164,
+    "weakly_matched_pair": 281
+  },
+  "sources": {
+    "mp3_sql\\data\\train.jsonl": "562d6d54cbfac83829cf528a3b8ca5f101994c9fe5b1a502519beba328900f65",
+    "mp3_sql\\data\\train_memory.jsonl": "25dced1001defe1d96b87e67eb007a106a3b96ac57d0bd76988a0ee63ee563d2",
+    "experiments\\train_labels.jsonl": "7563479c08236b82ea277ba464d214f490427005d9e63282679efa035ca6c128",
+    "experiments\\collect_train.py": "9d5adb9f30065300ac200d5b02d8e29b3748455d8086122dacb912d662ab7b8b",
+    "submission\\choice_prompt.py": "434c4e34da3a4bf35440d5101e09d5126071eaca492aa486757aecf943e6498c",
+    "experiments\\augment_preference.py": "6e7e8775a17b5923a472405746ae9652dc03088e1df5353fccb9eefe498a052f"
+  },
+  "label_origin": "Existing collect_train.py results: each candidate checked in a real official episode; official score_document checks all three TRAIN database instances.",
+  "new_database_reads": false,
+  "new_scoring": false,
+  "validation_test_access": false,
+  "prompt_safeguards": "No task IDs, origins, correctness labels or separately identified gold reference in chat; uniform SQL formatting, scoped table aliases, expanded cosmetic output aliases; every pair appears in both orders.",
+  "output_sha256": "89ddfa0307610f1bea1d902dda6a18c4a0450f6d596997e9f0b520f74d3cdd6b"
+}

@@ -1,0 +1,7 @@
+{
+  "run1": ".model-env\\Scripts\\python.exe -X utf8 -u experiments/fit_adapter.py --base model-base --out adapters/run1 --epochs 4 --batch 2 --accum 6",
+  "run1_confirmed_default_learning_rate": 0.0002,
+  "run2": ".model-env\\Scripts\\python.exe -X utf8 -u experiments/after_checkpoint.py outputs/validation-lora-e4-score.json experiments/fit_adapter.py --base model-base --out adapters/run2 --epochs 2 --batch 2 --accum 8 --lr 0.0001 --resume-adapter adapters/run1/epoch-2 --augmentation experiments/adapter_augmentation.jsonl --augmentation-max 240 --choice-data experiments/preference_augmentation.jsonl --choice-max 240",
+  "launch_wrapper_note": "after_checkpoint.py only waited for an earlier evaluation job to finish; its filename is a scheduling dependency, not training input. The portable rebuild invokes training directly.",
+  "verification": "已核对当时成功退出的启动记录和原始脚本默认值；不是根据当前脚本猜测。"
+}
